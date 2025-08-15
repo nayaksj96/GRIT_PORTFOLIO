@@ -1,76 +1,34 @@
-
-import React, { useState, useEffect } from 'react';
-import { Page } from './types';
-import LeftSidebar from './components/LeftSidebar';
-import Header from './components/Header';
-import HomePage from './components/pages/Home';
-import AboutPage from './components/pages/About';
-import ResumePage from './components/pages/Resume';
-import WorksPage from './components/pages/Works';
-import BlogPage from './components/pages/Blog';
-import ContactPage from './components/pages/Contact';
-
-const PageContent: React.FC<{ page: Page }> = ({ page }) => {
-    switch (page) {
-        case 'home':
-            return <HomePage />;
-        case 'about':
-            return <AboutPage />;
-        case 'resume':
-            return <ResumePage />;
-        case 'works':
-            return <WorksPage />;
-        case 'blog':
-            return <BlogPage />;
-        case 'contact':
-            return <ContactPage />;
-        default:
-            return <HomePage />;
-    }
-};
+import React from 'react';
+import { Switch, Route, Router } from 'wouter';
+import * as useHashLocationModule from 'wouter/use-hash-location';
+import Layout from './components/Layout';
+import Home from './pages/Home';
+import About from './pages/About';
+import Resume from './pages/Resume';
+import PortfolioPage from './pages/PortfolioPage';
+import BlogPage from './pages/BlogPage';
+import ContactPage from './pages/ContactPage';
 
 const App: React.FC = () => {
-    const [activePage, setActivePage] = useState<Page>('home');
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-    const [animatedPage, setAnimatedPage] = useState<Page>(activePage);
-    const [isAnimating, setIsAnimating] = useState(false);
-
-    const handleSetPage = (page: Page) => {
-        if (page !== activePage) {
-            setIsAnimating(true);
-            setTimeout(() => {
-                setActivePage(page);
-                setAnimatedPage(page);
-                setIsAnimating(false);
-            }, 300); // match transition duration
-        }
-        setIsMobileMenuOpen(false);
-    };
-
-    useEffect(() => {
-        window.scrollTo(0, 0);
-    }, [activePage]);
-
-    return (
-        <div className="min-h-screen p-4 lg:p-6 xl:p-8">
-            <div className="relative mx-auto max-w-[1600px] flex">
-                <LeftSidebar />
-                <div className="flex-grow lg:ml-[110px]">
-                    <Header 
-                        activePage={activePage} 
-                        setActivePage={handleSetPage} 
-                        isMobileMenuOpen={isMobileMenuOpen}
-                        setIsMobileMenuOpen={setIsMobileMenuOpen}
-                    />
-                    <main className={`relative mt-20 lg:mt-0 transition-opacity duration-300 ${isAnimating ? 'opacity-0' : 'opacity-100'}`}>
-                        <div key={animatedPage}>
-                            <PageContent page={activePage} />
-                        </div>
-                    </main>
-                </div>
+  return (
+    <Router hook={(useHashLocationModule as any).default}>
+      <Layout>
+        <Switch>
+          <Route path="/" component={Home} />
+          <Route path="/about" component={About} />
+          <Route path="/resume" component={Resume} />
+          <Route path="/portfolio" component={PortfolioPage} />
+          <Route path="/blog" component={BlogPage} />
+          <Route path="/contact" component={ContactPage} />
+          <Route>
+            <div className="text-center py-40">
+              <h1 className="text-4xl font-bold">404 - Page Not Found</h1>
             </div>
-        </div>
-    );
+          </Route>
+        </Switch>
+      </Layout>
+    </Router>
+  );
 };
 
 export default App;
