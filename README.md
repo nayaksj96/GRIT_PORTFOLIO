@@ -2,7 +2,7 @@
 
 A modern, animated, and fully responsive personal portfolio website clone, inspired by the GridX theme. This project is built from scratch using React, TypeScript, and Tailwind CSS to create a pixel-perfect replica with a focus on clean code, smooth animations, and a great user experience.
 
-[**Live Demo**](https://your-deployment-link.vercel.app) *(Replace with your Vercel deployment link)*
+[**Live Demo**](grit-portfolio.vercel.app) *(Replace with your Vercel deployment link)*
 
 ## Features
 
